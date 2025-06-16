@@ -11,6 +11,8 @@ Go client for [Geocodio](http://geocod.io) API v1
 
 ## Usage
 
+Requires a '.env' file to be setup for API Key when running tests.
+
 ### Geocode
 
 ```go

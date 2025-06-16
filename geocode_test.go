@@ -2,10 +2,23 @@ package geocodio_test
 
 import (
 	"fmt"
+	"os"
 	"testing"
 
+	"github.com/joho/godotenv"
 	"github.com/strategycomplex/go-geocodio"
 )
+
+func TestMain(m *testing.M) {
+	err := godotenv.Load()
+	if err != nil {
+		fmt.Println("Error loading .env file")
+	}
+
+	code := m.Run()
+
+	os.Exit(code)
+}
 
 func TestGeocodeWithEmptyAddress(t *testing.T) {
 	gc, err := geocodio.New()
