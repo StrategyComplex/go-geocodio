@@ -14,7 +14,10 @@ type CongressionalDistrict struct {
 	DistrictNumber     int          `json:"district_number"`
 	CongressNumber     string       `json:"congress_number"`
 	CongressYears      string       `json:"congress_years"`
-	Proportion         int          `json:"proportion"`
+	// Proportion is the fraction of the queried area inside this district.
+	// It is fractional (e.g. 0.924) for area lookups like bare zipcodes,
+	// and 1 for point lookups such as street addresses.
+	Proportion         float64      `json:"proportion"`
 	CurrentLegislators []Legislator `json:"current_legislators"` // v1.2+
 }
 
@@ -129,6 +132,8 @@ type StateLegislativeDistrict struct {
 	Name                         string `json:"name"`
 	DistrictNumber               string `json:"district_number"`
 	OCDID                        string `json:"ocd_id"`
-	IsUpcomingStateLegisDistrict bool   `json:"is_upcoming_state_legislative_district"`
-	Proportion                   int    `json:"proportion"`
+	IsUpcomingStateLegisDistrict bool `json:"is_upcoming_state_legislative_district"`
+	// Proportion is fractional for area lookups (bare zipcodes); see
+	// CongressionalDistrict.Proportion.
+	Proportion float64 `json:"proportion"`
 }
